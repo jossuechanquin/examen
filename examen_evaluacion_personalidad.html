@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen Preparativo · Evaluación de la Personalidad</title>
+<style>
+  :root{
+    --bg:#f4f1ea;
+    --card:#ffffff;
+    --ink:#2b2620;
+    --muted:#6b6457;
+    --accent:#6b4f3b;
+    --accent2:#8a6d4f;
+    --good:#3f7a4f;
+    --good-bg:#eaf5ec;
+    --bad:#a8412f;
+    --bad-bg:#fbeae7;
+    --line:#e3ddd0;
+    --pill:#efe8d8;
+    --shadow: 0 2px 10px rgba(60,50,30,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Georgia', 'Iowan Old Style', serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    padding-bottom:80px;
+  }
+  header{
+    background:linear-gradient(135deg,#5a4434,#7a5c40);
+    color:#fbf7ee;
+    padding:36px 20px 28px;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 6px;
+    font-size:1.7rem;
+    letter-spacing:0.3px;
+  }
+  header p{
+    margin:0;
+    font-size:0.95rem;
+    opacity:0.9;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .container{
+    max-width:780px;
+    margin:0 auto;
+    padding:24px 16px;
+  }
+  .progress-wrap{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--bg);
+    padding:14px 16px 10px;
+    border-bottom:1px solid var(--line);
+  }
+  .progress-inner{
+    max-width:780px;
+    margin:0 auto;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .progress-bar-bg{
+    background:#e3ddd0;
+    border-radius:20px;
+    height:10px;
+    overflow:hidden;
+  }
+  .progress-bar-fill{
+    background:linear-gradient(90deg,#7a5c40,#a9835f);
+    height:100%;
+    width:0%;
+    transition:width 0.3s ease;
+  }
+  .progress-text{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin-top:6px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .section-banner{
+    background:var(--pill);
+    border-left:5px solid var(--accent);
+    padding:14px 18px;
+    border-radius:6px;
+    margin:34px 0 18px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .section-banner h2{
+    margin:0 0 4px;
+    font-size:1.05rem;
+    color:var(--accent);
+  }
+  .section-banner span{
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 20px 18px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+  }
+  .q-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:8px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .q-number{
+    font-weight:bold;
+    color:var(--accent);
+    font-size:0.85rem;
+    letter-spacing:0.5px;
+  }
+  .q-type{
+    font-size:0.7rem;
+    color:var(--muted);
+    background:var(--pill);
+    padding:3px 9px;
+    border-radius:20px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  .q-text{
+    font-size:1.05rem;
+    margin:6px 0 14px;
+    color:var(--ink);
+  }
+  /* Multiple choice */
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .option{
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    padding:11px 14px;
+    cursor:pointer;
+    background:#fdfcf9;
+    transition:all 0.15s ease;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.95rem;
+  }
+  .option:hover{ border-color:var(--accent2); }
+  .option.selected{
+    border-color:var(--accent);
+    background:#f3ead9;
+    font-weight:bold;
+  }
+  .option.correct{
+    border-color:var(--good);
+    background:var(--good-bg);
+    color:var(--good);
+    font-weight:bold;
+  }
+  .option.incorrect{
+    border-color:var(--bad);
+    background:var(--bad-bg);
+    color:var(--bad);
+    font-weight:bold;
+  }
+  .option.disabled{
+    cursor:default;
+  }
+  /* Fill in the blank */
+  .fill-input{
+    width:100%;
+    padding:10px 12px;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    font-size:0.95rem;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#fdfcf9;
+  }
+  .fill-input.correct{ border-color:var(--good); background:var(--good-bg); color:var(--good); font-weight:bold;}
+  .fill-input.incorrect{ border-color:var(--bad); background:var(--bad-bg); color:var(--bad); font-weight:bold;}
+  .blank-line{ display:block; margin-bottom:10px; }
+  .blank-line label{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.85rem;
+    color:var(--muted);
+    display:block;
+    margin-bottom:4px;
+  }
+  /* Matching */
+  .match-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:560px){
+    .match-grid{ grid-template-columns:1fr; gap:10px; }
+  }
+  .match-col h4{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.78rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin:0 0 8px;
+  }
+  .match-item{
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.9rem;
+    background:#fdfcf9;
+    cursor:pointer;
+    user-select:none;
+  }
+  .match-item.left.active{
+    border-color:var(--accent);
+    background:#f3ead9;
+    font-weight:bold;
+  }
+  .match-item.right{
+    cursor:default;
+  }
+  .match-item.right select{
+    width:100%;
+    border:none;
+    background:transparent;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:0.9rem;
+    color:var(--ink);
+  }
+  .match-item.matched-correct{ border-color:var(--good); background:var(--good-bg); }
+  .match-item.matched-incorrect{ border-color:var(--bad); background:var(--bad-bg); }
+  /* Drag to box */
+  .drag-pool{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:12px;
+    border:1.5px dashed var(--line);
+    border-radius:8px;
+    margin-bottom:14px;
+    min-height:46px;
+    background:#fbf9f4;
+  }
+  .drag-chip{
+    background:var(--pill);
+    border:1.5px solid var(--accent2);
+    border-radius:20px;
+    padding:7px 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.85rem;
+    cursor:grab;
+    user-select:none;
+  }
+  .drag-chip.placed{ cursor:default; }
+  .boxes-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  @media (max-width:560px){
+    .boxes-wrap{ grid-template-columns:1fr; }
+  }
+  .drop-box{
+    border:2px solid var(--line);
+    border-radius:10px;
+    padding:12px;
+    min-height:90px;
+    background:#fdfcf9;
+  }
+  .drop-box h5{
+    margin:0 0 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.85rem;
+    color:var(--accent);
+    border-bottom:1px solid var(--line);
+    padding-bottom:6px;
+  }
+  .drop-box.dragover{
+    border-color:var(--accent2);
+    background:#f3ead9;
+  }
+  .chip-correct{ border-color:var(--good)!important; background:var(--good-bg)!important; color:var(--good); }
+  .chip-incorrect{ border-color:var(--bad)!important; background:var(--bad-bg)!important; color:var(--bad); }
+  /* Feedback */
+  .feedback{
+    margin-top:14px;
+    padding:12px 14px;
+    border-radius:8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.88rem;
+    display:none;
+  }
+  .feedback.show{ display:block; }
+  .feedback.fb-good{ background:var(--good-bg); color:var(--good); border-left:4px solid var(--good); }
+  .feedback.fb-bad{ background:var(--bad-bg); color:var(--bad); border-left:4px solid var(--bad); }
+  .feedback strong{ display:block; margin-bottom:3px; }
+  .check-btn{
+    margin-top:14px;
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:9px 18px;
+    border-radius:20px;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:0.85rem;
+    cursor:pointer;
+    font-weight:bold;
+  }
+  .check-btn:hover{ background:var(--accent2); }
+  .check-btn:disabled{ background:#c9c2b2; cursor:not-allowed; }
+  /* Final results */
+  #finalResults{
+    display:none;
+    text-align:center;
+    padding:30px 20px;
+    background:var(--card);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    margin-top:30px;
+    border:1px solid var(--line);
+  }
+  #finalResults h2{ color:var(--accent); margin-top:0; }
+  #scoreCircle{
+    width:130px;height:130px;border-radius:50%;
+    border:8px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    margin:14px auto;
+    font-size:1.9rem;
+    font-weight:bold;
+    color:var(--accent);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .results-breakdown{
+    text-align:left;
+    margin-top:20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.9rem;
+  }
+  .results-breakdown div{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  .floating-submit{
+    position:fixed;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    border-radius:30px;
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight:bold;
+    font-size:0.95rem;
+    cursor:pointer;
+    box-shadow:0 4px 16px rgba(0,0,0,0.25);
+    z-index:30;
+  }
+  .floating-submit:hover{ background:var(--accent2); }
+  .hint{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.78rem;
+    color:var(--muted);
+    margin-top:-8px;
+    margin-bottom:10px;
+    font-style:italic;
+  }
+  .intro-box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:0.92rem;
+    color:var(--muted);
+  }
+  .intro-box b{ color:var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Examen Preparativo: Evaluación de la Personalidad</h1>
+  <p>Psicología · Observación conductual · Entrevista inicial · Big Five · TAMADUL</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <div class="progress-text">
+      <span id="progressLabel">0 de 65 respondidas</span>
+      <span id="progressScore">Aciertos: 0</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="intro-box">
+    Este examen es <b>autoevaluable</b>: al responder cada pregunta recibirás retroalimentación inmediata.
+    Las preguntas marcadas en <b style="color:#3f7a4f">verde</b> indican que acertaste; en <b style="color:#a8412f">rojo</b>, que la respuesta correcta era otra (se te mostrará cuál). Incluye opción múltiple, relación de conceptos, arrastrar a cajas y completar. Al final encontrarás tu calificación total.
+  </div>
+
+  <div id="quizRoot"></div>
+
+  <div id="finalResults">
+    <h2>Resultado final</h2>
+    <div id="scoreCircle">0%</div>
+    <p id="scoreMsg" style="font-family:Arial, Helvetica, sans-serif; color:#6b6457;"></p>
+    <div class="results-breakdown" id="resultsBreakdown"></div>
+  </div>
+
+</div>
+
+<button class="floating-submit" id="finishBtn">Ver calificación final</button>
+
+<script>
+/* ===========================================================
+   BANCO DE PREGUNTAS
+   Tipos: mc (opción múltiple), fill (completar),
+          match (unir conceptos via select), drag (arrastrar a cajas)
+   =========================================================== */
+
+const sections = [
+  {
+    title: "1. Observación Conductual en la Evaluación de la Personalidad",
+    questions: [
+      {type:"mc", q:"¿Cuál es la principal ventaja de la observación conductual frente a los autoinformes?",
+        options:["Es más rápida de aplicar","Ofrece una perspectiva más objetiva y menos influenciada por sesgos personales","No requiere de un evaluador entrenado","Se basa en la autopercepción del sujeto"],
+        correct:1,
+        fb:"La observación conductual se centra en el comportamiento observable, lo que la hace más objetiva, mientras que los autoinformes dependen de la autopercepción del sujeto, que puede estar distorsionada."},
+      {type:"mc", q:"¿Qué limitación se atribuye específicamente a los autoinformes?",
+        options:["Generan datos demasiado objetivos","Dependen de la autopercepción y pueden sufrir distorsiones","Solo aplican a poblaciones con limitaciones expresivas","No pueden aplicarse de forma individual"],
+        correct:1,
+        fb:"Los autoinformes dependen de la autopercepción del individuo, quien puede no ser plenamente consciente de sus propios comportamientos o sentimientos, lo que introduce distorsiones."},
+      {type:"mc", q:"¿Por qué es especialmente valiosa la observación conductual en poblaciones con limitaciones expresivas?",
+        options:["Porque sustituye por completo la entrevista clínica","Porque permite detectar patrones conductuales e indicadores de sufrimiento psíquico difíciles de revelar mediante el lenguaje","Porque es más económica que otros métodos","Porque elimina la necesidad de consentimiento informado"],
+        correct:1,
+        fb:"En poblaciones con limitaciones expresivas, la observación permite detectar patrones conductuales y comportamientos no verbales (indicadores de sufrimiento psíquico) que serían difíciles de revelar mediante el lenguaje."},
+      {type:"mc", q:"La observación directa se caracteriza principalmente por:",
+        options:["El uso exclusivo de grabaciones de video","La presencia física del evaluador, quien registra en tiempo real las conductas del sujeto","La ausencia total del evaluador","Basarse únicamente en informes de terceros"],
+        correct:1,
+        fb:"La observación directa implica la presencia física del evaluador, que registra en tiempo real las conductas del sujeto, permitiendo captar interacciones y comportamientos espontáneos."},
+      {type:"mc", q:"La observación indirecta se realiza mediante:",
+        options:["Entrevistas estructuradas en consulta","Grabaciones, informes de terceros o autorregistros","Pruebas proyectivas exclusivamente","Cuestionarios de personalidad estandarizados"],
+        correct:1,
+        fb:"La observación indirecta implica el uso de grabaciones, informes de terceros o autorregistros, lo que reduce la intervención del observador y puede disminuir sesgos."},
+      {type:"mc", q:"En la autoobservación (registro personal), ¿quién registra las conductas y emociones?",
+        options:["Un observador externo entrenado","El propio sujeto, de manera autónoma","Un familiar cercano del sujeto","Una cámara oculta"],
+        correct:1,
+        fb:"La autoobservación es una técnica en la que el propio sujeto registra de manera autónoma sus conductas y emociones, fomentando la autoconciencia y la autorreflexión."},
+      {type:"mc", q:"La observación naturalista se caracteriza por ofrecer:",
+        options:["Alta validez ecológica, al captar comportamientos en entornos cotidianos como el hogar o la escuela","Total control de las variables ambientales","Comparaciones estandarizadas entre sujetos","Bajo costo pero nula validez"],
+        correct:0,
+        fb:"La observación naturalista se realiza en entornos cotidianos (hogar, escuela, trabajo), lo que le otorga alta validez ecológica, aunque presenta desafíos en el control de variables."},
+      {type:"mc", q:"La observación estructurada se realiza en:",
+        options:["Entornos cotidianos sin ninguna intervención del evaluador","Ambientes clínicos o controlados, permitiendo estandarizar situaciones para la evaluación comparativa","Únicamente a través de grabaciones encubiertas","Solo en el domicilio del sujeto"],
+        correct:1,
+        fb:"La observación estructurada se realiza en ambientes clínicos o controlados, lo que permite estandarizar situaciones, lograr mayor objetividad y facilitar comparaciones entre sujetos."},
+      {type:"mc", q:"¿Qué dilema ético se asocia particularmente a la observación encubierta?",
+        options:["El alto costo del equipo de grabación","La falta de consentimiento y la invasión de la privacidad, ya que el sujeto no sabe que es observado","La necesidad de aplicarla solo en grupos","La imposibilidad de registrar emociones"],
+        correct:1,
+        fb:"La observación encubierta, en la que el sujeto no es consciente de ser observado, plantea dilemas éticos significativos como la falta de consentimiento informado y la invasión de la privacidad."},
+      {type:"mc", q:"La observación participativa se distingue porque el evaluador:",
+        options:["Nunca tiene contacto con el sujeto","Interactúa con el sujeto, enriqueciendo la comprensión del comportamiento en contextos sociales y terapéuticos","Solo revisa grabaciones previas","Aplica exclusivamente pruebas proyectivas"],
+        correct:1,
+        fb:"En la observación participativa, el evaluador interactúa con el sujeto, lo que enriquece la comprensión del comportamiento en contextos sociales y terapéuticos."},
+      {type:"fill", q:"El análisis del ________ proporciona información sobre cómo un individuo se relaciona con los demás y revela patrones de interacción social.", answer:"estilo interpersonal",
+        fb:"Se trata del 'estilo interpersonal', uno de los patrones estables de conducta que la observación permite analizar."},
+      {type:"fill", q:"Las ________ observadas en distintas situaciones ayudan a comprender cómo una persona maneja sus emociones e influyen en su comportamiento.", answer:"reacciones emocionales",
+        fb:"Las 'reacciones emocionales' son el otro gran patrón estable de conducta analizado junto al estilo interpersonal."},
+      {type:"drag",
+        q:"Clasifica cada tipo de observación dentro de la categoría correspondiente (según la fuente de registro o el contexto).",
+        boxes:["Según la fuente de registro","Según el contexto"],
+        items:[
+          {label:"Observación directa", box:0},
+          {label:"Observación indirecta", box:0},
+          {label:"Autoobservación", box:0},
+          {label:"Observación naturalista", box:1},
+          {label:"Observación estructurada", box:1},
+          {label:"Observación participativa / encubierta", box:1}
+        ],
+        fb:"Por fuente de registro se clasifican en directa, indirecta y autoobservación; por contexto, en naturalista, estructurada y participativa/encubierta."}
+    ]
+  },
+  {
+    title: "2. Entrevista Psicológica Inicial",
+    questions: [
+      {type:"mc", q:"La entrevista psicológica inicial se define como:",
+        options:["Un cuestionario estandarizado de personalidad","Un proceso sistemático diseñado para evaluar las necesidades del paciente y establecer un contexto clínico","Una prueba proyectiva aplicada en grupo","Un informe redactado únicamente por terceros"],
+        correct:1,
+        fb:"Es un proceso sistemático diseñado para evaluar las necesidades del paciente y establecer un contexto clínico, centrado en la comprensión subjetiva del individuo."},
+      {type:"mc", q:"¿En qué se diferencia la entrevista psicológica inicial de otros tipos de entrevista más estructurados?",
+        options:["En que no requiere de ningún objetivo clínico","En su flexibilidad, que permite profundizar en áreas relevantes según la necesidad del paciente","En que se centra exclusivamente en datos cuantitativos","En que excluye la historia evolutiva del sujeto"],
+        correct:1,
+        fb:"A diferencia de entrevistas más estructuradas, la entrevista inicial se centra en la exploración del individuo, y su flexibilidad permite profundizar según la necesidad del paciente."},
+      {type:"mc", q:"La función exploratoria de la entrevista inicial se basa en:",
+        options:["Detectar signos clínicos de trastornos psicológicos","La recolección de datos generales y contextuales que faciliten comprender la historia y narrativa personal del sujeto","Establecer estrategias evaluativas exclusivamente","Reducir las defensas y resistencias del sujeto"],
+        correct:1,
+        fb:"La función exploratoria se basa en la recolección de datos generales y contextuales, proporcionando un marco para entender la historia y la narrativa personal del individuo."},
+      {type:"mc", q:"La función diagnóstica preliminar permite:",
+        options:["Establecer un vínculo de confianza con el sujeto","Identificar signos clínicos que pueden indicar trastornos psicológicos y detectar patrones de personalidad","Seleccionar exclusivamente pruebas proyectivas","Recolectar datos sobre el embarazo y el parto"],
+        correct:1,
+        fb:"La función diagnóstica preliminar permite identificar signos clínicos indicativos de trastornos psicológicos y detectar patrones de personalidad que orientan las intervenciones."},
+      {type:"mc", q:"¿Qué función de la entrevista inicial se encarga de definir estrategias evaluativas y seleccionar áreas de profundización?",
+        options:["Función vincular","Función exploratoria","Función planificadora","Función diagnóstica preliminar"],
+        correct:2,
+        fb:"La función planificadora desempeña un papel clave en la definición de estrategias evaluativas ajustadas al sujeto y en la selección de áreas a profundizar."},
+      {type:"mc", q:"La función vincular de la entrevista inicial tiene como propósito principal:",
+        options:["Aplicar pruebas proyectivas estandarizadas","Establecer una relación de confianza entre evaluador y evaluado, reduciendo defensas y resistencias","Medir el coeficiente intelectual del sujeto","Determinar el diagnóstico definitivo"],
+        correct:1,
+        fb:"La función vincular busca establecer una relación de confianza entre el evaluador y el evaluado, lo que ayuda a reducir defensas y resistencias, promoviendo una comunicación más abierta."},
+      {type:"mc", q:"La 'queja principal' del paciente se define como:",
+        options:["El diagnóstico clínico inicial emitido por el evaluador","La percepción que el paciente tiene de su problema, crucial para dirigir la evaluación","Una prueba proyectiva aplicada al inicio de la entrevista","El historial médico completo del paciente"],
+        correct:1,
+        fb:"La queja principal representa la percepción que el paciente tiene de su propio problema, y es crucial para dirigir la evaluación hacia las áreas más relevantes."},
+      {type:"mc", q:"Dentro de la historia evolutiva y familiar, ¿qué aspecto se refiere a la seguridad emocional y confianza desarrolladas desde la infancia con padres o cuidadores?",
+        options:["Rendimiento académico","Vínculos afectivos y figuras de apego","Acontecimientos de logro","Funcionamiento académico o laboral"],
+        correct:1,
+        fb:"Los vínculos afectivos y las figuras de apego (padres, cuidadores) son fundamentales en la construcción de la seguridad emocional y la confianza del niño, con impacto en relaciones futuras."},
+      {type:"mc", q:"La 'elaboración psíquica', dentro de la organización de la personalidad, se refiere a:",
+        options:["El nivel de coeficiente intelectual del sujeto","Cómo una persona procesa y da sentido a sus experiencias pasadas, lo que facilita la resiliencia","La cantidad de eventos traumáticos vividos","El nivel socioeconómico del entorno familiar"],
+        correct:1,
+        fb:"La elaboración psíquica se refiere a cómo una persona procesa y da sentido a sus experiencias pasadas; una elaboración adecuada facilita la resiliencia y la recuperación emocional."},
+      {type:"fill", q:"La recopilación de ________ incluye edad, sexo, estado civil y ocupación, y ayuda a contextualizar la situación del paciente.", answer:"datos generales",
+        fb:"Los 'datos generales' (edad, sexo, estado civil, ocupación) contextualizan la situación del paciente dentro de la estructura de la entrevista inicial."},
+      {type:"fill", q:"El ________ puede variar desde problemas emocionales hasta dificultades en relaciones interpersonales, y guía el proceso de evaluación y terapéutico.", answer:"motivo de consulta",
+        fb:"El 'motivo de consulta' es el elemento que orienta todo el proceso de evaluación y la intervención terapéutica posterior."},
+      {type:"fill", q:"Los ________, como duelos o separaciones, pueden desencadenar un profundo sufrimiento emocional y moldear la forma en que la persona enfrenta futuras relaciones.", answer:"duelos y separaciones",
+        fb:"Se trata de las 'pérdidas afectivas' (duelos y separaciones), un tipo de evento vital significativo explorado en la entrevista inicial."},
+      {type:"match",
+        q:"Relaciona cada función de la entrevista psicológica inicial con su descripción correspondiente.",
+        left:["Función exploratoria","Función diagnóstica preliminar","Función planificadora","Función vincular"],
+        right:["Recolecta datos generales y contextuales sobre la historia del sujeto","Identifica signos clínicos de posibles trastornos psicológicos","Define estrategias evaluativas y selecciona áreas de profundización","Establece una relación de confianza y reduce resistencias"],
+        correctMap:[0,1,2,3],
+        fb:"Exploratoria = recolección de datos/historia; Diagnóstica preliminar = identificación de signos clínicos; Planificadora = estrategias evaluativas; Vincular = relación de confianza."}
+    ]
+  },
+  {
+    title: "3. Los Cinco Grandes Rasgos de la Personalidad (Modelo Big Five / OCEAN)",
+    questions: [
+      {type:"mc", q:"¿Qué significa el acrónimo OCEAN en el modelo Big Five?",
+        options:["Organization, Conscience, Empathy, Anxiety, Neutrality","Openness to experience, Conscientiousness, Extraversion, Agreeableness, Neuroticism","Observation, Cognition, Emotion, Attitude, Notion","Objectivity, Control, Energy, Affect, Normality"],
+        correct:1,
+        fb:"OCEAN corresponde a Openness to experience (Apertura), Conscientiousness (Escrupulosidad), Extraversion (Extraversión), Agreeableness (Amabilidad) y Neuroticism (Neuroticismo)."},
+      {type:"mc", q:"¿Cuál de los siguientes NO es un factor del modelo Big Five?",
+        options:["Apertura a la experiencia","Amabilidad","Introversión radical","Neuroticismo"],
+        correct:2,
+        fb:"Los cinco factores son Apertura, Escrupulosidad, Extraversión, Amabilidad y Neuroticismo; 'introversión radical' no es uno de los cinco grandes factores (la extraversión sí lo es, evaluada como un continuo)."},
+      {type:"mc", q:"La faceta 'curiosidad intelectual' pertenece al factor de:",
+        options:["Escrupulosidad","Apertura a la experiencia","Amabilidad","Neuroticismo"],
+        correct:1,
+        fb:"La curiosidad intelectual, junto con la imaginación y el interés por el arte, es una faceta del factor Apertura a la experiencia."},
+      {type:"mc", q:"¿Cuál de las siguientes es una faceta del factor Escrupulosidad (responsable)?",
+        options:["Búsqueda de estimulación","Atención al detalle","Tolerancia","Vulnerabilidad al estrés"],
+        correct:1,
+        fb:"La atención al detalle es una de las facetas de la Escrupulosidad, junto con organización, responsabilidad, disciplina, perseverancia y fiabilidad."},
+      {type:"mc", q:"La faceta 'Sociabilidad', entendida como la facilidad para relacionarse con otras personas y establecer vínculos sociales, corresponde al factor:",
+        options:["Amabilidad","Extraversión","Apertura a la experiencia","Neuroticismo"],
+        correct:1,
+        fb:"La sociabilidad es una faceta de la Extraversión, que también incluye energía, expresividad emocional, búsqueda de estimulación, asertividad y entusiasmo."},
+      {type:"mc", q:"La 'Empatía', entendida como la capacidad para comprender y compartir las emociones de otras personas, es una faceta de:",
+        options:["Extraversión","Amabilidad","Apertura a la experiencia","Neuroticismo"],
+        correct:1,
+        fb:"La empatía es una faceta del factor Amabilidad, junto con cooperación, altruismo, trato cordial, tolerancia y confianza en los demás."},
+      {type:"mc", q:"El factor Neuroticismo se relaciona principalmente con la pregunta:",
+        options:["¿Qué tan organizada y disciplinada es una persona?","¿Cómo reaccionamos ante la ansiedad?","¿Qué tan receptiva es una persona a nuevas ideas?","¿Qué tan cooperativa es con los demás?"],
+        correct:1,
+        fb:"El Neuroticismo se centra en cómo reaccionamos a la ansiedad, incluyendo facetas como irritabilidad, tendencia a la tristeza, vulnerabilidad al estrés, cambios de humor e inseguridad emocional."},
+      {type:"mc", q:"Según la conclusión del modelo Big Five visto en clase, ¿cómo describe a las personas este modelo?",
+        options:["Clasifica a las personas en categorías rígidas y excluyentes","No clasifica a las personas en categorías rígidas; cada individuo posee los cinco rasgos en diferentes niveles","Solo aplica a población clínica adulta","Excluye el factor de Apertura a la experiencia en adolescentes"],
+        correct:1,
+        fb:"El modelo Big Five no clasifica a las personas en categorías rígidas; cada individuo posee los cinco rasgos en diferentes niveles, ya que la personalidad siempre es diferente en cada persona."},
+      {type:"fill", q:"La faceta '________' se define como la tendencia a manifestar emociones, pensamientos y sentimientos de forma abierta, dentro del factor Extraversión.", answer:"expresividad emocional",
+        fb:"La 'expresividad emocional' es la tendencia a manifestar emociones, pensamientos y sentimientos de forma abierta."},
+      {type:"fill", q:"La faceta '________' se refiere a la capacidad de aceptar diferencias de opiniones, creencias o comportamientos sin reaccionar de forma hostil, dentro del factor Amabilidad.", answer:"tolerancia",
+        fb:"La 'tolerancia' es la capacidad de aceptar diferencias de opiniones, creencias o comportamientos sin reaccionar con hostilidad."},
+      {type:"fill", q:"El factor '________' responde a la pregunta: ¿qué tan organizada, disciplinada y responsable es una persona?", answer:"escrupulosidad",
+        fb:"La 'Escrupulosidad' (o ser responsable) responde a qué tan organizada, disciplinada y responsable es una persona, incluyendo perseverancia y fiabilidad."},
+      {type:"drag",
+        q:"Clasifica cada faceta dentro del factor del Big Five al que pertenece.",
+        boxes:["Apertura a la experiencia","Amabilidad"],
+        items:[
+          {label:"Imaginación", box:0},
+          {label:"Interés por el arte", box:0},
+          {label:"Curiosidad", box:0},
+          {label:"Cooperación", box:1},
+          {label:"Confianza en los demás", box:1},
+          {label:"Trato respetuoso y cordial", box:1}
+        ],
+        fb:"Imaginación, interés por el arte y curiosidad son facetas de Apertura a la experiencia; cooperación, confianza en los demás y trato cordial son facetas de Amabilidad."},
+      {type:"match",
+        q:"Relaciona cada factor del Big Five con la pregunta clave que mejor lo resume.",
+        left:["Apertura a la experiencia","Extraversión","Neuroticismo","Amabilidad"],
+        right:["¿Qué tan receptiva es una persona a nuevas ideas y experiencias?","¿Qué tan orientada está hacia la interacción social y la estimulación externa?","¿Qué tan propensa es a experimentar emociones negativas y estrés?","¿Qué tan cooperativa y empática es con los demás?"],
+        correctMap:[0,1,2,3],
+        fb:"Apertura = receptividad a nuevas ideas; Extraversión = orientación social; Neuroticismo = propensión a emociones negativas; Amabilidad = cooperación y empatía."}
+    ]
+  },
+  {
+    title: "4. Guía de Interpretación del TAMADUL",
+    questions: [
+      {type:"mc", q:"El sistema de clasificación que organiza los percentiles del TAMADUL en siete categorías, desde 'muy bajo' hasta 'muy alto', se denomina:",
+        options:["Sistema Decatipo","Clasificación Hepta","Escala Likert","Sistema T-Score"],
+        correct:1,
+        fb:"Se trata de la 'Clasificación Hepta', un sistema que clasifica los percentiles en siete rangos, desde muy bajo hasta muy alto."},
+      {type:"mc", q:"¿Qué se debe identificar en primer lugar al analizar los macrofactores de inadaptación?",
+        options:["El subfactor con la puntuación más baja","El macrofactor con la puntuación más alta y su impacto en la vida diaria","Únicamente los datos generales del evaluado","La fecha de aplicación del test"],
+        correct:1,
+        fb:"Es crucial localizar el macrofactor con la puntuación más alta y evaluar su impacto en la vida diaria, identificando el macrofactor principal."},
+      {type:"mc", q:"¿Cuál de los siguientes es un macrofactor de inadaptación personal mencionado en la guía?",
+        options:["Permisivismo","Autodesajuste","Educación apropiada","Inadaptación laboral"],
+        correct:1,
+        fb:"Dentro de la inadaptación personal se consideran macrofactores como el autodesajuste, la evitación, la depresión, la ansiedad y la somatización."},
+      {type:"mc", q:"La 'inadaptación autogenésica' se refiere específicamente a:",
+        options:["Conflictos en las dinámicas familiares","Problemas relacionados con la autogestión, como la falta de estrategias para manejar emociones o situaciones","Dificultades en el rendimiento laboral","Aislamiento social por timidez"],
+        correct:1,
+        fb:"La inadaptación autogenésica indica problemas relacionados con la autogestión, como la falta de estrategias para manejar emociones o situaciones."},
+      {type:"mc", q:"¿Qué área funcional analiza las dificultades que impiden el rendimiento óptimo en el trabajo o en los estudios?",
+        options:["Inadaptación social","Inadaptación familiar","Inadaptación laboral/académica","Inadaptación autogenésica"],
+        correct:2,
+        fb:"La inadaptación laboral/académica analiza las dificultades que impiden el rendimiento óptimo en el trabajo o en los estudios."},
+      {type:"mc", q:"La 'inadaptación general' dentro del análisis por áreas funcionales se entiende como:",
+        options:["Un macrofactor exclusivo de la depresión","Una visión promedio de las áreas anteriores, que destaca el nivel de bienestar general del evaluado","Un subfactor específico del trato despersonalizante","La puntuación obtenida únicamente en la entrevista inicial"],
+        correct:1,
+        fb:"La inadaptación general proporciona una visión promedio de las áreas anteriores, destacando el nivel de bienestar general del evaluado."},
+      {type:"mc", q:"Para el caso de la depresión, ¿cuáles de los siguientes son ejemplos de subfactores específicos (más detallados que los factores generales)?",
+        options:["Estrés ambiental y antecedentes familiares","Indefensión, desajuste familiar y descontrol pulsivo","Permisivismo y proteccionismo","Bienestar subjetivo y malestar vivenciado"],
+        correct:1,
+        fb:"Los subfactores son más específicos y detallados; en el caso de la depresión, ejemplos son la indefensión, el desajuste familiar y el descontrol pulsivo."},
+      {type:"mc", q:"¿Qué diferencia principal existe entre 'factores' y 'subfactores' en la interpretación del TAMADUL?",
+        options:["No existe diferencia, son sinónimos","Los factores son aspectos generales; los subfactores son más específicos y detallados, conectando el tratamiento con la historia del paciente","Los subfactores solo aplican a adolescentes","Los factores se usan solo en la entrevista inicial"],
+        correct:1,
+        fb:"Los factores son aspectos generales que contribuyen a comprender un problema; los subfactores son más específicos y detallados, permitiendo conectar el tratamiento con la historia del paciente."},
+      {type:"mc", q:"El primer nivel del análisis jerárquico de resultados del TAMADUL se centra en identificar:",
+        options:["Los 19 subfactores personalizados","La vertiente con mayor alteración entre las tres vertientes clave","Únicamente los macrofactores de ansiedad","El nombre y la edad del evaluado"],
+        correct:1,
+        fb:"El primer nivel jerárquico se centra en las tres vertientes clave (bienestar/malestar psicológico, inadaptación, y estilos educativos parentales), identificando cuál presenta mayor alteración."},
+      {type:"mc", q:"¿Qué elementos debe incluir la construcción de un perfil psicológico integral según la guía de interpretación?",
+        options:["Únicamente la gráfica del perfil","Puntos fuertes del evaluado, áreas de malestar clínico, componentes familiares e hipótesis relacionadas con el motivo de consulta","Solo los datos generales del evaluado","Exclusivamente el sistema de corrección informática"],
+        correct:1,
+        fb:"El perfil psicológico debe ofrecer una síntesis con los puntos fuertes del evaluado, las áreas de malestar clínico, componentes familiares significativos e hipótesis sobre el motivo de consulta, además de sugerencias terapéuticas."},
+      {type:"fill", q:"Los datos del evaluado se pueden representar visualmente mediante un histograma o un ________ de líneas, facilitando la visualización de resultados.", answer:"perfil",
+        fb:"La guía menciona la 'gráfica del perfil', que puede representarse como histograma o perfil de líneas."},
+      {type:"fill", q:"La inadaptación ________ se refiere a dificultades en la interacción con otros, lo que puede llevar a aislamiento o comportamientos conflictivos.", answer:"social",
+        fb:"La 'inadaptación social' se refiere a las dificultades en la interacción con otros, que pueden conducir a aislamiento o comportamientos conflictivos."},
+      {type:"drag",
+        q:"Clasifica cada elemento dentro del nivel jerárquico del TAMADUL al que corresponde.",
+        boxes:["Áreas funcionales de inadaptación","Componentes del informe / perfil"],
+        items:[
+          {label:"Inadaptación personal", box:0},
+          {label:"Inadaptación familiar", box:0},
+          {label:"Inadaptación laboral/académica", box:0},
+          {label:"Información básica del evaluado", box:1},
+          {label:"Percentiles y análisis", box:1},
+          {label:"Gráfica del perfil", box:1}
+        ],
+        fb:"Las áreas funcionales de inadaptación incluyen personal, familiar, social, laboral/académica, autogenésica y general; los componentes del informe incluyen información básica, percentiles y gráfica del perfil."}
+    ]
+  },
+  {
+    title: "5. TAMADUL: Evaluación de Personalidad (estructura general)",
+    questions: [
+      {type:"mc", q:"¿Qué significa la sigla TAMADUL?",
+        options:["Test de Aptitudes Múltiples para Adultos","Test Autoevaluativo Multifactorial de Adaptación Adulta","Técnica de Análisis Multidimensional del Adulto","Test de Adaptación y Madurez Diagnóstica Universal"],
+        correct:1,
+        fb:"TAMADUL significa Test Autoevaluativo Multifactorial de Adaptación Adulta."},
+      {type:"mc", q:"¿Quiénes son los autores del TAMADUL y en qué año fue editado?",
+        options:["Raymond Cattell, en 1949","Pedro Hernández-Guanir y Gustavo Adolfo Hernández Delgado, en 2013","Hans Eysenck, en 1975","Robert McCrae y Paul Costa, en 1992"],
+        correct:1,
+        fb:"El TAMADUL fue creado por Pedro Hernández-Guanir y Gustavo Adolfo Hernández Delgado en 2013, editado por TEA Ediciones."},
+      {type:"mc", q:"¿A qué población está dirigido el TAMADUL?",
+        options:["Únicamente a niños menores de 10 años","A adolescentes y adultos, a partir de los 15 años","Exclusivamente a adultos mayores","Solo a población clínica hospitalizada"],
+        correct:1,
+        fb:"El TAMADUL está dirigido a adolescentes y adultos, pudiendo aplicarse a partir de los 15 años, de forma individual o en grupo."},
+      {type:"mc", q:"¿Cuál es la duración estimada de aplicación del TAMADUL?",
+        options:["Aproximadamente 10 minutos","Aproximadamente 40 minutos","Más de 3 horas","Aproximadamente 90 minutos"],
+        correct:1,
+        fb:"La duración estimada para la aplicación del TAMADUL es de aproximadamente 40 minutos, permitiendo una evaluación eficiente."},
+      {type:"mc", q:"¿Cómo se lleva a cabo la corrección del TAMADUL?",
+        options:["Manualmente, sumando puntuaciones directas sin conversión","Mediante una plataforma informática que convierte puntuaciones directas en percentiles","Únicamente por interpretación clínica subjetiva del evaluador","No requiere corrección, es autoaplicado y autoevaluado sin informe"],
+        correct:1,
+        fb:"La corrección se lleva a cabo mediante una plataforma informática que convierte las puntuaciones directas en percentiles, clasificándolas en siete categorías."},
+      {type:"mc", q:"¿Cuáles son las tres vertientes clave que evalúa el TAMADUL?",
+        options:["Inteligencia, memoria y atención","Bienestar/malestar psicológico, inadaptación, y estilos educativos parentales","Extraversión, neuroticismo y apertura","Ansiedad, depresión y somatización únicamente"],
+        correct:1,
+        fb:"Las tres vertientes del TAMADUL son: bienestar y malestar psicológico, inadaptación, y estilos educativos parentales."},
+      {type:"mc", q:"¿Cuántos macrofactores y cuántos factores contempla la estructura jerárquica del TAMADUL?",
+        options:["10 macrofactores y 30 factores","16 macrofactores y 54 factores","5 macrofactores y 19 factores","20 macrofactores y 60 factores"],
+        correct:1,
+        fb:"El TAMADUL contempla dieciséis macrofactores y cincuenta y cuatro factores, además de diecinueve subfactores personalizados."},
+      {type:"mc", q:"El permisivismo (caprichoso o liberal) como estilo educativo parental puede fomentar:",
+        options:["Disciplina excesiva y rigidez normativa","Comportamientos egoístas o ausencia de normas, afectando la disciplina y la responsabilidad","Un alto nivel de autoestima sin excepciones","Mayor capacidad de afrontamiento ante el estrés"],
+        correct:1,
+        fb:"El permisivismo, en su forma caprichosa o liberal, puede fomentar comportamientos egoístas o la ausencia de normas, afectando la disciplina y la responsabilidad del individuo."},
+      {type:"mc", q:"El 'bienestar subjetivo' en el TAMADUL se compone de:",
+        options:["Angustia, tristeza y vacío existencial","Sentimientos positivos, satisfacción con la vida y motivación","Indefensión y descontrol pulsivo","Hipercontrol y proteccionismo"],
+        correct:1,
+        fb:"El bienestar subjetivo se compone de sentimientos positivos, satisfacción con la vida y motivación; una puntuación alta indica una percepción favorable de la vida."},
+      {type:"fill", q:"El TAMADUL emplea un sistema de puntuaciones ________ que se comparan con muestras normativas de adolescentes y adultos.", answer:"percentilares",
+        fb:"El TAMADUL emplea un sistema de puntuaciones 'percentilares', comparadas con muestras normativas para una evaluación contextualizada."},
+      {type:"fill", q:"El TAMADUL contempla diecinueve ________ personalizados, que permiten al evaluador ajustar la evaluación según las necesidades específicas del individuo.", answer:"subfactores",
+        fb:"Los diecinueve 'subfactores' personalizados permiten ajustar la evaluación e intervención terapéutica a las necesidades específicas del individuo."},
+      {type:"match",
+        q:"Relaciona cada estilo educativo parental del TAMADUL con su descripción.",
+        left:["Educación apropiada","Hipercontrol y dirigismo","Proteccionismo","Trato despersonalizante"],
+        right:["Afecto, autonomía, respeto y límites saludables","Control excesivo y rígido que genera ansiedad y falta de autonomía","Preocupación excesiva que inhibe la independencia del individuo","Abandono o desprecio que afecta la autoestima y genera inseguridades"],
+        correctMap:[0,1,2,3],
+        fb:"Educación apropiada = afecto y límites saludables; Hipercontrol = control rígido; Proteccionismo = preocupación excesiva; Trato despersonalizante = abandono/desprecio."},
+      {type:"drag",
+        q:"Clasifica cada elemento según la vertiente del TAMADUL a la que pertenece.",
+        boxes:["Bienestar y malestar psicológico","Estilos educativos parentales"],
+        items:[
+          {label:"Bienestar subjetivo", box:0},
+          {label:"Malestar vivenciado", box:0},
+          {label:"Permisivismo", box:1},
+          {label:"Proteccionismo", box:1},
+          {label:"Hipercontrol y dirigismo", box:1},
+          {label:"Educación apropiada", box:1}
+        ],
+        fb:"Bienestar subjetivo y malestar vivenciado pertenecen a la vertiente de bienestar/malestar psicológico; permisivismo, proteccionismo, hipercontrol y educación apropiada son estilos educativos parentales."}
+    ]
+  }
+];
+
+/* ===========================================================
+   MOTOR DEL EXAMEN
+   =========================================================== */
+
+let totalQuestions = 0;
+let answeredCount = 0;
+let correctCount = 0;
+const answeredState = {}; // key -> true once answered & checked
+
+function normalize(str){
+  return str.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\s]/g,"")
+    .trim()
+    .replace(/\s+/g," ");
+}
+
+function updateProgress(){
+  document.getElementById('progressFill').style.width = (answeredCount/totalQuestions*100)+'%';
+  document.getElementById('progressLabel').textContent = answeredCount+' de '+totalQuestions+' respondidas';
+  document.getElementById('progressScore').textContent = 'Aciertos: '+correctCount;
+}
+
+function renderQuiz(){
+  const root = document.getElementById('quizRoot');
+  let qGlobalIndex = 0;
+
+  sections.forEach((section, sIdx) => {
+    totalQuestions += section.questions.length;
+
+    const banner = document.createElement('div');
+    banner.className = 'section-banner';
+    banner.innerHTML = `<h2>${section.title}</h2><span>${section.questions.length} preguntas</span>`;
+    root.appendChild(banner);
+
+    section.questions.forEach((q, qIdx) => {
+      qGlobalIndex++;
+      const card = document.createElement('div');
+      card.className = 'card';
+      const qKey = 's'+sIdx+'q'+qIdx;
+
+      const typeLabel = {mc:"Opción múltiple", fill:"Completar", match:"Unir conceptos", drag:"Arrastrar a cajas"}[q.type];
+
+      let innerHTML = `
+        <div class="q-meta">
+          <span class="q-number">Pregunta ${qGlobalIndex} / ${65}</span>
+          <span class="q-type">${typeLabel}</span>
+        </div>
+        <div class="q-text">${q.q}</div>
+      `;
+      card.innerHTML = innerHTML;
+
+      if(q.type === 'mc'){
+        buildMC(card, q, qKey);
+      } else if(q.type === 'fill'){
+        buildFill(card, q, qKey);
+      } else if(q.type === 'match'){
+        buildMatch(card, q, qKey);
+      } else if(q.type === 'drag'){
+        buildDrag(card, q, qKey);
+      }
+
+      const feedback = document.createElement('div');
+      feedback.className = 'feedback';
+      feedback.id = 'fb-'+qKey;
+      card.appendChild(feedback);
+
+      root.appendChild(card);
+    });
+  });
+
+  updateProgress();
+}
+
+function showFeedback(qKey, isCorrect, fbText){
+  const fb = document.getElementById('fb-'+qKey);
+  fb.className = 'feedback show ' + (isCorrect ? 'fb-good' : 'fb-bad');
+  fb.innerHTML = `<strong>${isCorrect ? '✓ ¡Correcto!' : '✗ No es correcto.'}</strong>${fbText}`;
+}
+
+function markAnswered(qKey, isCorrect){
+  if(answeredState[qKey] !== undefined) return; // ya contado
+  answeredState[qKey] = isCorrect;
+  answeredCount++;
+  if(isCorrect) correctCount++;
+  updateProgress();
+}
+
+/* ---------- Opción múltiple ---------- */
+function buildMC(card, q, qKey){
+  const optsWrap = document.createElement('div');
+  optsWrap.className = 'options';
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.textContent = opt;
+    div.onclick = () => {
+      if(answeredState[qKey] !== undefined) return;
+      [...optsWrap.children].forEach(c => c.classList.remove('selected'));
+      div.classList.add('selected');
+      div.dataset.chosen = i;
+    };
+    optsWrap.appendChild(div);
+  });
+  card.appendChild(optsWrap);
+
+  const btn = document.createElement('button');
+  btn.className = 'check-btn';
+  btn.textContent = 'Comprobar respuesta';
+  btn.onclick = () => {
+    const selected = [...optsWrap.children].find(c => c.classList.contains('selected'));
+    if(!selected){ alert('Selecciona una opción antes de comprobar.'); return; }
+    if(answeredState[qKey] !== undefined) return;
+    const chosenIdx = parseInt(selected.dataset.chosen);
+    const isCorrect = chosenIdx === q.correct;
+    [...optsWrap.children].forEach((c,i) => {
+      c.classList.add('disabled');
+      if(i === q.correct) c.classList.add('correct');
+      else if(i === chosenIdx && !isCorrect) c.classList.add('incorrect');
+    });
+    showFeedback(qKey, isCorrect, q.fb);
+    markAnswered(qKey, isCorrect);
+    btn.disabled = true;
+  };
+  card.appendChild(btn);
+}
+
+/* ---------- Completar ---------- */
+function buildFill(card, q, qKey){
+  const wrap = document.createElement('div');
+  wrap.className = 'blank-line';
+  wrap.innerHTML = `<label>Escribe tu respuesta:</label>`;
+  const input = document.createElement('input');
+  input.className = 'fill-input';
+  input.type = 'text';
+  input.placeholder = 'Tu respuesta aquí...';
+  wrap.appendChild(input);
+  card.appendChild(wrap);
+
+  const btn = document.createElement('button');
+  btn.className = 'check-btn';
+  btn.textContent = 'Comprobar respuesta';
+  btn.onclick = () => {
+    if(answeredState[qKey] !== undefined) return;
+    if(!input.value.trim()){ alert('Escribe una respuesta antes de comprobar.'); return; }
+    const userNorm = normalize(input.value);
+    const correctNorm = normalize(q.answer);
+    // acepta coincidencia exacta o que contenga las palabras clave principales
+    const isCorrect = userNorm === correctNorm || userNorm.includes(correctNorm) || correctNorm.includes(userNorm);
+    input.classList.add(isCorrect ? 'correct' : 'incorrect');
+    input.disabled = true;
+    let fbText = q.fb;
+    if(!isCorrect){
+      fbText += ` <br><em>Respuesta esperada: "${q.answer}"</em>`;
+    }
+    showFeedback(qKey, isCorrect, fbText);
+    markAnswered(qKey, isCorrect);
+    btn.disabled = true;
+  };
+  card.appendChild(btn);
+}
+
+/* ---------- Unir conceptos (select) ---------- */
+function buildMatch(card, q, qKey){
+  const grid = document.createElement('div');
+  grid.className = 'match-grid';
+
+  const leftCol = document.createElement('div');
+  leftCol.className = 'match-col';
+  leftCol.innerHTML = '<h4>Concepto</h4>';
+  q.left.forEach((item) => {
+    const div = document.createElement('div');
+    div.className = 'match-item left';
+    div.textContent = item;
+    leftCol.appendChild(div);
+  });
+
+  // shuffle right options for display but keep track of original index
+  const shuffledRight = q.right.map((text, idx) => ({text, idx}));
+  for(let i = shuffledRight.length -1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [shuffledRight[i], shuffledRight[j]] = [shuffledRight[j], shuffledRight[i]];
+  }
+
+  const rightCol = document.createElement('div');
+  rightCol.className = 'match-col';
+  rightCol.innerHTML = '<h4>Descripción (elige para cada concepto)</h4>';
+  const selects = [];
+  q.left.forEach((item, leftIdx) => {
+    const div = document.createElement('div');
+    div.className = 'match-item right';
+    const select = document.createElement('select');
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = '— Selecciona la descripción —';
+    select.appendChild(defaultOpt);
+    shuffledRight.forEach(r => {
+      const opt = document.createElement('option');
+      opt.value = r.idx;
+      opt.textContent = r.text;
+      select.appendChild(opt);
+    });
+    div.appendChild(select);
+    rightCol.appendChild(div);
+    selects.push({select, div, leftIdx});
+  });
+
+  grid.appendChild(leftCol);
+  grid.appendChild(rightCol);
+  card.appendChild(grid);
+
+  const btn = document.createElement('button');
+  btn.className = 'check-btn';
+  btn.textContent = 'Comprobar respuestas';
+  btn.onclick = () => {
+    if(answeredState[qKey] !== undefined) return;
+    const allFilled = selects.every(s => s.select.value !== '');
+    if(!allFilled){ alert('Selecciona una descripción para cada concepto.'); return; }
+    let correctCountLocal = 0;
+    selects.forEach(s => {
+      const chosen = parseInt(s.select.value);
+      const correct = chosen === q.correctMap[s.leftIdx];
+      s.div.classList.add(correct ? 'matched-correct' : 'matched-incorrect');
+      s.select.disabled = true;
+      if(correct) correctCountLocal++;
+    });
+    const isCorrect = correctCountLocal === q.left.length;
+    showFeedback(qKey, isCorrect, q.fb + (isCorrect ? '' : ` (Aciertos: ${correctCountLocal}/${q.left.length})`));
+    markAnswered(qKey, isCorrect);
+    btn.disabled = true;
+  };
+  card.appendChild(btn);
+}
+
+/* ---------- Arrastrar a cajas ---------- */
+function buildDrag(card, q, qKey){
+  const hint = document.createElement('div');
+  hint.className = 'hint';
+  hint.textContent = '(Arrastra cada concepto hacia la caja correspondiente. En móvil, toca el concepto y luego toca la caja destino.)';
+  card.appendChild(hint);
+
+  const pool = document.createElement('div');
+  pool.className = 'drag-pool';
+
+  // shuffle items
+  const shuffledItems = [...q.items];
+  for(let i = shuffledItems.length -1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [shuffledItems[i], shuffledItems[j]] = [shuffledItems[j], shuffledItems[i]];
+  }
+
+  let selectedChip = null;
+  const chips = [];
+
+  shuffledItems.forEach((item, idx) => {
+    const chip = document.createElement('div');
+    chip.className = 'drag-chip';
+    chip.textContent = item.label;
+    chip.draggable = true;
+    chip.dataset.box = item.box;
+    chip.dataset.placed = "false";
+
+    chip.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', idx);
+    });
+
+    chip.addEventListener('click', () => {
+      if(chip.dataset.placed === "true") return;
+      if(answeredState[qKey] !== undefined) return;
+      chips.forEach(c => c.el.style.outline = 'none');
+      selectedChip = chip;
+      chip.style.outline = '2px solid #6b4f3b';
+    });
+
+    chips.push({el:chip, idx});
+    pool.appendChild(chip);
+  });
+  card.appendChild(pool);
+
+  const boxesWrap = document.createElement('div');
+  boxesWrap.className = 'boxes-wrap';
+  const boxEls = [];
+  q.boxes.forEach((boxName, boxIdx) => {
+    const box = document.createElement('div');
+    box.className = 'drop-box';
+    box.innerHTML = `<h5>${boxName}</h5>`;
+    box.dataset.boxIndex = boxIdx;
+
+    box.addEventListener('dragover', (e) => { e.preventDefault(); box.classList.add('dragover'); });
+    box.addEventListener('dragleave', () => box.classList.remove('dragover'));
+    box.addEventListener('drop', (e) => {
+      e.preventDefault();
+      box.classList.remove('dragover');
+      if(answeredState[qKey] !== undefined) return;
+      const idx = e.dataTransfer.getData('text/plain');
+      const chipObj = chips[idx];
+      placeChip(chipObj.el, box);
+    });
+
+    box.addEventListener('click', () => {
+      if(selectedChip && answeredState[qKey] === undefined){
+        placeChip(selectedChip, box);
+        selectedChip.style.outline = 'none';
+        selectedChip = null;
+      }
+    });
+
+    boxesWrap.appendChild(box);
+    boxEls.push(box);
+  });
+  card.appendChild(boxesWrap);
+
+  function placeChip(chipEl, box){
+    box.appendChild(chipEl);
+    chipEl.dataset.placed = "true";
+    chipEl.dataset.droppedBox = box.dataset.boxIndex;
+    chipEl.classList.add('placed');
+    chipEl.draggable = false;
+  }
+
+  const btn = document.createElement('button');
+  btn.className = 'check-btn';
+  btn.textContent = 'Comprobar clasificación';
+  btn.onclick = () => {
+    if(answeredState[qKey] !== undefined) return;
+    const allPlaced = chips.every(c => c.el.dataset.placed === "true");
+    if(!allPlaced){ alert('Coloca todos los conceptos en alguna caja antes de comprobar.'); return; }
+    let correctCountLocal = 0;
+    chips.forEach(c => {
+      const correctBox = parseInt(c.el.dataset.box);
+      const droppedBox = parseInt(c.el.dataset.droppedBox);
+      const isRight = correctBox === droppedBox;
+      c.el.classList.add(isRight ? 'chip-correct' : 'chip-incorrect');
+      if(isRight) correctCountLocal++;
+    });
+    const isCorrect = correctCountLocal === chips.length;
+    showFeedback(qKey, isCorrect, q.fb + (isCorrect ? '' : ` (Aciertos: ${correctCountLocal}/${chips.length})`));
+    markAnswered(qKey, isCorrect);
+    btn.disabled = true;
+  };
+  card.appendChild(btn);
+}
+
+/* ---------- Resultado final ---------- */
+document.getElementById('finishBtn').addEventListener('click', () => {
+  const finalDiv = document.getElementById('finalResults');
+  finalDiv.style.display = 'block';
+  const pct = totalQuestions > 0 ? Math.round((correctCount/totalQuestions)*100) : 0;
+  document.getElementById('scoreCircle').textContent = pct+'%';
+  let msg = '';
+  if(pct >= 90) msg = '¡Excelente dominio del material! Estás muy bien preparado/a.';
+  else if(pct >= 75) msg = 'Buen desempeño. Repasa los temas donde tuviste errores.';
+  else if(pct >= 60) msg = 'Vas por buen camino, pero conviene reforzar varios temas antes del examen.';
+  else msg = 'Te recomendamos repasar el material con más detenimiento antes del examen real.';
+  document.getElementById('scoreMsg').textContent = msg + ` (${correctCount} de ${totalQuestions} preguntas respondidas correctamente, de las ${answeredCount} que has contestado hasta ahora)`;
+
+  const breakdown = document.getElementById('resultsBreakdown');
+  breakdown.innerHTML = '';
+  sections.forEach((s, sIdx) => {
+    let secCorrect = 0;
+    let secAnswered = 0;
+    s.questions.forEach((q, qIdx) => {
+      const key = 's'+sIdx+'q'+qIdx;
+      if(answeredState[key] !== undefined){
+        secAnswered++;
+        if(answeredState[key]) secCorrect++;
+      }
+    });
+    const row = document.createElement('div');
+    row.innerHTML = `<span>${s.title}</span><span>${secCorrect} / ${s.questions.length} correctas</span>`;
+    breakdown.appendChild(row);
+  });
+
+  finalDiv.scrollIntoView({behavior:'smooth'});
+});
+
+renderQuiz();
+</script>
+
+</body>
+</html>
